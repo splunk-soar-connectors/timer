@@ -31,7 +31,9 @@ logger = getLogger()
 def format_event_name(event_name: str, label: str, now: datetime | None = None) -> str:
     """Substitute standalone $now and $label tokens as the legacy app did."""
     iso_now = (now or datetime.now(UTC)).isoformat()
-    event_name = re.sub(r"(^|[^0-9a-zA-Z]+)(\$now)($|[^0-9a-zA-Z]+)", rf"\g<1>{iso_now}\g<3>", event_name)
+    event_name = re.sub(
+        r"(^|[^0-9a-zA-Z]+)(\$now)($|[^0-9a-zA-Z]+)", rf"\g<1>{iso_now}\g<3>", event_name
+    )
     return re.sub(
         r"(^|[^0-9a-zA-Z]+)(\$label)($|[^0-9a-zA-Z]+)",
         lambda match: f"{match.group(1)}{label}{match.group(3)}",
