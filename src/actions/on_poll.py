@@ -24,7 +24,6 @@ from soar_sdk.params import OnPollParams
 
 from ..asset import Asset
 
-
 logger = getLogger()
 
 

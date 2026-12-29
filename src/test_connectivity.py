@@ -19,7 +19,6 @@ from soar_sdk.logging import getLogger
 from .actions.on_poll import current_event_name
 from .asset import Asset
 
-
 logger = getLogger()
 
 
