@@ -83,7 +83,7 @@ class TimerTests(unittest.TestCase):
                 "sensitivity": "red",
             }
         )
-        self.assertTrue(result.get_status())
+        assert result.get_status()
         assert (result.get_message()) == ("Polling complete")
         self.assertEqual(result.get_data(), [])
 
@@ -102,7 +102,7 @@ class TimerTests(unittest.TestCase):
                 "sensitivity": "amber",
             }
         )
-        self.assertFalse(result.get_status())
+        assert not (result.get_status())
         assert (result.get_message()) == (
             "Action failure in on poll: Failed to create container: database unavailable"
         )
@@ -113,7 +113,7 @@ class TimerTests(unittest.TestCase):
             app.actions_manager, "save_container", return_value=(True, "saved", 42)
         ) as save:
             result = self.run_action("on_poll", event_name="$label event", ingest=None)
-        self.assertTrue(result.get_status())
+        assert result.get_status()
         assert (save.call_args.args[0]["name"]) == (" event")
 
     def test_connectivity_formats_name_without_creating_container(self):
@@ -127,7 +127,7 @@ class TimerTests(unittest.TestCase):
         progress.assert_any_call(r"Event Name: Back\slash event")
         progress.assert_any_call("Test Connectivity Passed")
         save.assert_not_called()
-        self.assertTrue(result.get_status())
+        assert result.get_status()
 
     def test_poll_uses_sdk_parameter_types_and_asset_defaults(self):
         expected_parameters = [
@@ -144,9 +144,7 @@ class TimerTests(unittest.TestCase):
         for field_name in ("start_time", "end_time", "container_count", "artifact_count"):
             self.assertEqual(OnPollParams.model_fields[field_name].annotation, int | None)
         self.assertEqual(OnPollParams.model_fields["container_id"].annotation, str | None)
-        self.assertTrue(
-            all(not field.is_required() for field in OnPollParams.model_fields.values())
-        )
+        assert all(not field.is_required() for field in OnPollParams.model_fields.values())
         with self.assertRaises(ValidationError):
             OnPollParams.model_validate({"container_count": 1.5})
         with self.assertRaises(ValidationError):
