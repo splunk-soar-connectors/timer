@@ -85,7 +85,7 @@ class TimerTests(unittest.TestCase):
         )
         assert result.get_status()
         assert (result.get_message()) == ("Polling complete")
-        self.assertEqual(result.get_data(), [])
+        assert (result.get_data()) == ([])
 
     def test_poll_uses_defaults_and_reports_save_failure(self):
         with patch.object(
@@ -106,7 +106,7 @@ class TimerTests(unittest.TestCase):
         assert (result.get_message()) == (
             "Action failure in on poll: Failed to create container: database unavailable"
         )
-        self.assertEqual(result.get_data(), [])
+        assert (result.get_data()) == ([])
 
     def test_poll_handles_missing_ingest_label(self):
         with patch.object(
@@ -137,10 +137,7 @@ class TimerTests(unittest.TestCase):
             "artifact_count",
             "container_id",
         ]
-        self.assertEqual(
-            list(OnPollParams.model_fields),
-            expected_parameters,
-        )
+        assert (list(OnPollParams.model_fields)) == (expected_parameters)
         for field_name in ("start_time", "end_time", "container_count", "artifact_count"):
             self.assertEqual(OnPollParams.model_fields[field_name].annotation, int | None)
         self.assertEqual(OnPollParams.model_fields["container_id"].annotation, str | None)
