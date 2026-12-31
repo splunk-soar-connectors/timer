@@ -62,9 +62,7 @@ class TimerTests(unittest.TestCase):
         name = format_event_name(
             "$label on $now; before$label after$now; $label", r"A\1$now", fixed_now
         )
-        self.assertEqual(
-            name, r"A\1$now on 2026-01-02T03:04:05+00:00; before$label after$now; A\1$now"
-        )
+        assert (name) == (r"A\1$now on 2026-01-02T03:04:05+00:00; before$label after$now; A\1$now")
 
     def test_poll_creates_one_empty_automated_container_with_configured_fields(self):
         with patch.object(
@@ -86,7 +84,7 @@ class TimerTests(unittest.TestCase):
             }
         )
         self.assertTrue(result.get_status())
-        self.assertEqual(result.get_message(), "Polling complete")
+        assert (result.get_message()) == ("Polling complete")
         self.assertEqual(result.get_data(), [])
 
     def test_poll_uses_defaults_and_reports_save_failure(self):
@@ -105,9 +103,8 @@ class TimerTests(unittest.TestCase):
             }
         )
         self.assertFalse(result.get_status())
-        self.assertEqual(
-            result.get_message(),
-            "Action failure in on poll: Failed to create container: database unavailable",
+        assert (result.get_message()) == (
+            "Action failure in on poll: Failed to create container: database unavailable"
         )
         self.assertEqual(result.get_data(), [])
 
@@ -117,7 +114,7 @@ class TimerTests(unittest.TestCase):
         ) as save:
             result = self.run_action("on_poll", event_name="$label event", ingest=None)
         self.assertTrue(result.get_status())
-        self.assertEqual(save.call_args.args[0]["name"], " event")
+        assert (save.call_args.args[0]["name"]) == (" event")
 
     def test_connectivity_formats_name_without_creating_container(self):
         with (
@@ -154,8 +151,8 @@ class TimerTests(unittest.TestCase):
             OnPollParams.model_validate({"container_count": 1.5})
         with self.assertRaises(ValidationError):
             OnPollParams.model_validate({"container_id": 7})
-        self.assertEqual(Asset.model_validate({}).severity, "medium")
-        self.assertEqual(Asset.model_validate({}).sensitivity, "amber")
+        assert (Asset.model_validate({}).severity) == ("medium")
+        assert (Asset.model_validate({}).sensitivity) == ("amber")
 
 
 if __name__ == "__main__":
