@@ -102,7 +102,7 @@ class TimerTests(unittest.TestCase):
                 "sensitivity": "amber",
             }
         )
-        assert not (result.get_status())
+        assert not result.get_status()
         assert (result.get_message()) == (
             "Action failure in on poll: Failed to create container: database unavailable"
         )
@@ -139,8 +139,8 @@ class TimerTests(unittest.TestCase):
         ]
         assert (list(OnPollParams.model_fields)) == (expected_parameters)
         for field_name in ("start_time", "end_time", "container_count", "artifact_count"):
-            self.assertEqual(OnPollParams.model_fields[field_name].annotation, int | None)
-        self.assertEqual(OnPollParams.model_fields["container_id"].annotation, str | None)
+            assert OnPollParams.model_fields[field_name].annotation == int | None
+        assert OnPollParams.model_fields["container_id"].annotation == str | None
         assert all(not field.is_required() for field in OnPollParams.model_fields.values())
         with self.assertRaises(ValidationError):
             OnPollParams.model_validate({"container_count": 1.5})
